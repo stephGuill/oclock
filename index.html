@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>O'Clock - Horloge, Minuteur, Chronomètre & Réveil</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🕐 O'Clock</h1>
+        
+        <!-- Navigation des onglets -->
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="horloge">⏰ Horloge</button>
+            <button class="tab-btn" data-tab="minuteur">⏲️ Minuteur</button>
+            <button class="tab-btn" data-tab="chronometre">⏱️ Chronomètre</button>
+            <button class="tab-btn" data-tab="reveil">🔔 Réveil</button>
+        </div>
+
+        <!-- Section Horloge -->
+        <div class="tab-content active" id="horloge">
+            <div class="clock-display">
+                <div class="time" id="clock-time">00:00:00</div>
+                <div class="date" id="clock-date"></div>
+            </div>
+        </div>
+
+        <!-- Section Minuteur -->
+        <div class="tab-content" id="minuteur">
+            <div class="timer-input">
+                <div class="time-setter">
+                    <div class="time-unit">
+                        <button class="arrow-btn" data-unit="hours" data-action="up">▲</button>
+                        <input type="number" id="timer-hours" min="0" max="23" value="0">
+                        <button class="arrow-btn" data-unit="hours" data-action="down">▼</button>
+                        <span>Heures</span>
+                    </div>
+                    <div class="time-unit">
+                        <button class="arrow-btn" data-unit="minutes" data-action="up">▲</button>
+                        <input type="number" id="timer-minutes" min="0" max="59" value="0">
+                        <button class="arrow-btn" data-unit="minutes" data-action="down">▼</button>
+                        <span>Minutes</span>
+                    </div>
+                    <div class="time-unit">
+                        <button class="arrow-btn" data-unit="seconds" data-action="up">▲</button>
+                        <input type="number" id="timer-seconds" min="0" max="59" value="0">
+                        <button class="arrow-btn" data-unit="seconds" data-action="down">▼</button>
+                        <span>Secondes</span>
+                    </div>
+                </div>
+            </div>
+            <div class="timer-display" id="timer-display">00:00:00</div>
+            <div class="controls">
+                <button class="btn btn-primary" id="timer-start">Démarrer</button>
+                <button class="btn btn-secondary" id="timer-reset">Réinitialiser</button>
+            </div>
+        </div>
+
+        <!-- Section Chronomètre -->
+        <div class="tab-content" id="chronometre">
+            <div class="stopwatch-display" id="stopwatch-display">00:00:00.000</div>
+            <div class="controls">
+                <button class="btn btn-primary" id="stopwatch-start">Démarrer</button>
+                <button class="btn btn-secondary" id="stopwatch-lap">Tour</button>
+                <button class="btn btn-secondary" id="stopwatch-reset">Réinitialiser</button>
+            </div>
+            <div class="laps" id="laps-list">
+                <h3>Temps intermédiaires</h3>
+                <ul id="laps"></ul>
+            </div>
+        </div>
+
+        <!-- Section Réveil -->
+        <div class="tab-content" id="reveil">
+            <div class="alarm-input">
+                <h3>Nouvelle alarme</h3>
+                <div class="input-group">
+                    <label for="alarm-time">Heure :</label>
+                    <input type="time" id="alarm-time">
+                </div>
+                <div class="input-group">
+                    <label for="alarm-message">Message :</label>
+                    <input type="text" id="alarm-message" placeholder="Message de l'alarme">
+                </div>
+                <button class="btn btn-primary" id="alarm-add">Ajouter l'alarme</button>
+            </div>
+            <div class="alarms-list">
+                <h3>Alarmes programmées</h3>
+                <ul id="alarms"></ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Zone d'alerte -->
+    <div class="alert-overlay" id="alert-overlay">
+        <div class="alert-box">
+            <h2 id="alert-title">⏰ Alerte</h2>
+            <p id="alert-message"></p>
+            <button class="btn btn-primary" id="alert-close">OK</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
